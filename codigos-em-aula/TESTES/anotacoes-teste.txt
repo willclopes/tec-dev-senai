@@ -1,3 +1,7 @@
+TDD
+TEST DRIVE Development 
+
+
 criando api
 
 npm init -y
@@ -30,7 +34,31 @@ Ou, caso tenha configurado o package.json:
 npm test
 
 
+
+
+
 --
+
+npm i -D @vitest/ui
+
+
+--
+
+
+
+
+npm i -D vitest @vitest/ui supertest
+
+
+npm i fastify
+
+
+npm vitest coverage
+
+
+
+------
+
 
 COMANDOS
 
