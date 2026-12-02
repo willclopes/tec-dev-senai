@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach} from 'vitest'
 import request from 'supertest'
 import { orders } from './db'
-import { app } from './order.js'
+import { buildApp } from '../src/app.js'
 
 describe('GET /books (Integração)', () => {
+    const app = buildApp
+    
     beforeAll(async () => {
         await app.ready()
     })
