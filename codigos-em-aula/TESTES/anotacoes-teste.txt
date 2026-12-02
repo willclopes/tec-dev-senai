@@ -2,6 +2,10 @@ TDD
 TEST DRIVE Development 
 
 
+npm install fastify
+
+
+
 criando api
 
 npm init -y
@@ -109,3 +113,83 @@ expect()	Recebe o resultado da função executada.
 .toBe()	Compara o resultado obtido com o esperado.
 
 O it() e o test() possuem a mesma funcionalidade no Vitest. A principal diferença aqui é a organização dos testes utilizando o describe().
+
+
+----
+
+
+#### roteiro
+
+- criar o container do docker
+docker run -d --name libraryAPI-sql -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=library_db -p 3307:3306 mysql:8
+
+- entrar no docker
+docker ps
+docker exec -it [id] mysql -u root -p
+
+- 
+
+/*
+
+-- CREATE DATABASE IF NOT EXISTS livraria_db;
+USE livraria_db;
+
+
+-- A tabela central de todo o projeto.
+CREATE TABLE IF NOT EXISTS books (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(120) NOT NULL,
+    autor VARCHAR(120) NOT NULL,
+    ano_publicacao INTEGER(4) NOT NULL,
+    genero VARCHAR(100),
+    disponivel BOOLEAN DEFAULT TRUE
+   
+);
+
+INSERT INTO books (id, titulo, autor, ano_publicacao, genero, disponivel) VALUES
+(1, 'Dom Casmurro', 'Machado de Assis', 1899, 'Romance', TRUE),
+(2, '1984', 'George Orwell', 1949, 'Distopia', TRUE),
+(3, 'O Senhor dos Anéis: A Sociedade do Anel', 'J.R.R. Tolkien', 1954, 'Fantasia', FALSE),
+(4, 'Cem Anos de Solidão', 'Gabriel García Márquez', 1967, 'Realismo Mágico', TRUE),
+(5, 'Clean Code', 'Robert C. Martin', 2008, 'Tecnologia', TRUE),
+(6, 'O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 1943, 'Fábula', FALSE),
+(7, 'Capitães da Areia', 'Jorge Amado', 1937, 'Romance', TRUE),
+(8, 'Sapiens: Uma Breve História da Humanidade', 'Yuval Noah Harari', 2011, 'História', TRUE),
+(9, 'Duna', 'Frank Herbert', 1965, 'Ficção Científica', FALSE),
+(10, 'A Hora da Estrela', 'Clarice Lispector', 1977, 'Romance', TRUE);
+
+
+*/
+
+
+-- começar a criar a API
+
+- inicializar um repositorio npm que usa o node, dentro da pasta
+
+npm init -y
+
+- trocar o .json
+
+"dev": "node --watch ./src/server.js"
+"type": "module",
+
+
+- criar os aquivos
+-app.js
+-server.js
+
+--instalar algumas bibliotecas
+npm install fastify uuid dotenv mysql2 @fastify/cors
+
+--começar a criar os arquivos da API
+-app.js - instancia do fastify, carregar as rotas, registrar os cors
+-server.js - chama o app e fica "ouvindo" a porta
+-.env , env.example e add no .gitignore
+-routes
+-database
+-controler
+-services
+
+-- parte de teste
+
+npm install -D vitest supertest

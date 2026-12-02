@@ -20,7 +20,7 @@ Fastify
 npm init -y
 npm install fastify
 
-nmp install uuid
+npm install uuid
 
 
 npm install dotenv 

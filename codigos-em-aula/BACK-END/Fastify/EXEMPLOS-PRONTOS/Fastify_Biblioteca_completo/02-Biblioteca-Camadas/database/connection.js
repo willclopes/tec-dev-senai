@@ -6,3 +6,4 @@ export const banco = { livros: [
     { id: '3', titulo: 'Capitães da Areia', autor: 'Jorge Amado', disponivel: true, emprestadoPara: null, dataEmprestimo: null },
     { id: '4', titulo: 'O Pequeno Príncipe', autor: 'Antoine de Saint-Exupéry', disponivel: true, emprestadoPara: null, dataEmprestimo: null }
 ] }
+ex
