@@ -1,11 +1,10 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach} from 'vitest'
 import request from 'supertest'
-import { orders } from './db'
 import { buildApp } from '../src/app.js'
 
-describe('GET /books (Integração)', () => {
-    const app = buildApp
-    
+describe('testar endpoints', () => {
+    const app = buildApp()
+
     beforeAll(async () => {
         await app.ready()
     })
@@ -14,36 +13,19 @@ describe('GET /books (Integração)', () => {
         await app.close()
     })
 
-    it('GET /orders', async () => {
-        const response = await request(app.server).get('/orders')
+    it('GET /books', async () => {
+        const response = await request(app.server).get('/books')
 
         expect(response.status).toBe(200)
-        expect(response.body).toEqual(orders)
+        expect(response.body).toEqual([
+            {
+                "id": "123e4567-e89b-12d3-a456-426614174000",
+                "title": "O Senhor dos Anis",
+                "author": "J.R.R. Tolkien",
+                "year": 1954,
+                "genre": "Aventura",
+                "available": 1
+            }
+    ])
     })
-
-    it('POST /orders', async () => {
-        const payload = { id: orders.length + 1, price: 399.00 }
-
-        const response = await request(app.server).post('/orders').send(payload)
-        
-        expect(response.status).toBe(201)
-        expect(response.body).toMatchObject(payload)
-    })
-
-    it('PUT /orders/:id retorna 404 se o id não existir', async () => {
-        const response = await request(app.server).put('/orders/9999').send({ price: 500.00 })
-
-        expect(response.status).toBe(404)
-    })
-
-    it('DELETE /orders/:id'), async () => {
-        const id = orders[0].id
-        
-    const response = await request(app.server).delete('/orders/${id}').send({ price: 500.00 })
-    expect(response.status).toBe(204)
-    }
-
-
-
-
 })
