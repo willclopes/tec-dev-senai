@@ -1,0 +1,44 @@
+:root {
+  /* Fundos suaves e claros */
+  --bg-page: linear-gradient(135deg, #f5f3ff 0%, #fffaf5 55%, #fdf2f8 100%);
+  --bg-card: rgba(255, 255, 255, 0.88);
+
+  /* Textos e bordas delicadas */
+  --text-primary: #2e1065;
+  --text-secondary: #6b7280;
+  --border: rgba(139, 92, 246, 0.16);
+
+  /* Gradientes leves (roxo + toque quente pastel) */
+  --gradient-header: linear-gradient(135deg, #ede9fe 0%, #fae8ff 50%, #ffedd5 100%);
+  --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+
+  /* Botões suaves (menos peso visual na lista) */
+  --btn-secondary-bg: #f3e8ff;
+  --btn-secondary-text: #7e22ce;
+  --btn-danger-bg: #ffe4e6;
+  --btn-danger-text: #be123c;
+
+  /* Destaques laterais dos livros */
+  --accent-purple: #a855f7;
+  --accent-coral: #fb7185;
+  --accent-peach: #f59e0b;
+
+  /* Sombras sutis */
+  --shadow-card: 0 8px 24px rgba(109, 40, 217, 0.06);
+  --shadow-hover: 0 10px 22px rgba(139, 92, 246, 0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-page);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}

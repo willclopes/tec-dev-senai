@@ -1,0 +1,50 @@
+:root {
+  /* Fundo com mais presença para destacar os cards brancos */
+  --bg-page: linear-gradient(135deg, #d8cffc 0%, #ebd9fc 50%, #fdd8df 100%);
+  --bg-card: #ffffff;
+
+  /* Textos e bordas com maior contraste */
+  --text-primary: #2e1065;
+  --text-secondary: #4b5563;
+  --border: rgba(109, 40, 217, 0.24);
+
+  /* Cabeçalho e ação principal mais definidos */
+  --gradient-header: linear-gradient(135deg, #c4b5fd 0%, #e9d5ff 52%, #fecdd3 100%);
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+
+  /* Botões secundários com mais legibilidade */
+  --btn-secondary-bg: #ede9fe;
+  --btn-secondary-text: #6d28d9;
+  --btn-danger-bg: #ffe4e6;
+  --btn-danger-text: #be123c;
+
+  /* Destaques laterais dos livros */
+  --accent-purple: #8b5cf6;
+  --accent-coral: #f43f5e;
+  --accent-peach: #f59e0b;
+
+  /* Sombras mais marcadas */
+  --shadow-card: 0 10px 28px rgba(76, 29, 149, 0.11);
+  --shadow-hover: 0 10px 24px rgba(124, 58, 237, 0.24);
+
+
+--status-available: #10b981;   /* Verde */
+--status-unavailable: #ef4444; /* Vermelho */
+}
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-page);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}

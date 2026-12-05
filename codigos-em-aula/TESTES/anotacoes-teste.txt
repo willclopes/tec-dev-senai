@@ -56,6 +56,7 @@ npm i -D vitest @vitest/ui supertest
 
 npm i fastify
 
+npm install -D @vitest/coverage-v8
 
 npm vitest coverage
 
