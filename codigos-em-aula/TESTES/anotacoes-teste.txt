@@ -152,6 +152,8 @@ Get-NetTCPConnection -LocalPort 3307
 /*
 
 -- CREATE DATABASE IF NOT EXISTS library_db ;
+=======
+-- CREATE DATABASE IF NOT EXISTS livraria_db;
 USE library_db;
 
 
@@ -165,6 +167,7 @@ CREATE TABLE IF NOT EXISTS books (
     available BOOLEAN DEFAULT TRUE
    
 );
+
 
 INSERT INTO books (id, title, author, year, genre, available) VALUES
 (1, 'Dom Casmurro', 'Machado de Assis', 1899, 'Romance', TRUE),
