@@ -127,26 +127,46 @@ docker run -d --name libraryAPI-sql -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABAS
 docker ps
 docker exec -it [id] mysql -u root -p
 
+docker exec -it libraryAPI-sql mysql -u root -p
+
 - 
+
+DOCKER
+
+- Verifique contêineres existentes com o mesmo nome:
+docker ps -a --filter name=libraryAPI-sql
+
+
+- Remover um contêiner antigo no docker 
+rm -f libraryAPI-sql
+
+
+
+- Comando para as portas ocupadas
+Get-NetTCPConnection -LocalPort 3307
+
+
+
+
 
 /*
 
--- CREATE DATABASE IF NOT EXISTS livraria_db;
-USE livraria_db;
+-- CREATE DATABASE IF NOT EXISTS library_db ;
+USE library_db;
 
 
 -- A tabela central de todo o projeto.
 CREATE TABLE IF NOT EXISTS books (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(120) NOT NULL,
-    autor VARCHAR(120) NOT NULL,
-    ano_publicacao INTEGER(4) NOT NULL,
-    genero VARCHAR(100),
-    disponivel BOOLEAN DEFAULT TRUE
+    id INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    title VARCHAR(120) NOT NULL,
+    author VARCHAR(120) NOT NULL,
+    year INTEGER(4) NOT NULL,
+    genre VARCHAR(100),
+    available BOOLEAN DEFAULT TRUE
    
 );
 
-INSERT INTO books (id, titulo, autor, ano_publicacao, genero, disponivel) VALUES
+INSERT INTO books (id, title, author, year, genre, available) VALUES
 (1, 'Dom Casmurro', 'Machado de Assis', 1899, 'Romance', TRUE),
 (2, '1984', 'George Orwell', 1949, 'Distopia', TRUE),
 (3, 'O Senhor dos Anéis: A Sociedade do Anel', 'J.R.R. Tolkien', 1954, 'Fantasia', FALSE),

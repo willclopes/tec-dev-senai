@@ -12,5 +12,5 @@ app.listen({port:process.env.PORT ?? 3000}, (err, address) => {
         process.exit(1)
     }
 
-    console.log('Server running on ${address}')
+    console.log(`Server running on ${address}`)
 })
