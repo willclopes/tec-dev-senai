@@ -1,4 +1,4 @@
-import { getAllBooks, createBook, getBookById, updateBook, deleteBook, getFilteredBooks } from "../services/books-services.js"
+import { getAllBooks, createBookService, getBookById, updateBook, deleteBook, getFilteredBooks } from "../services/books-services.js"
 
 
 export async function listAllBooks(req, res) {
@@ -25,7 +25,7 @@ export async function addBook(req, res) {
     })
   }
 
-    const newBook = await createBook({ title, author, year, genre, available })
+    const newBook = await createBookService({ title, author, year, genre, available })
     return res.code(201).send(newBook)
 }
 

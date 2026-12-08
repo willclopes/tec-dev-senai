@@ -217,3 +217,102 @@ npm install fastify uuid dotenv mysql2 @fastify/cors
 -- parte de teste
 
 npm install -D vitest supertest
+
+
+
+----------------------------------------------------
+//npm i @prisma/client@7 @prisma/adapter-mariadb
+----------------------------------------------------
+
+ORM - OBJET RELACIONAL MAP - Mapeamento de Objeto RELACIONAL
+
+prisma
+
+
+npm init -y
+
+npm i fastify @prisma/client@7 @prisma/adapter-mariadb dotenv
+
+npm i -D prisma@7 typescript tsx @types/node
+
+npx prisma init --datasource-provider mysql --output ../generated/prisma
+
+- Fazer algumas configurações
+
+arquivo - 
+docker-compose.yml
+[
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: library
+    ports:
+      - "3308:3306"
+
+
+]
+
+- configurar o .env
+DATABASE_URL="mysql://root:root@localhost:3308/library"
+
+
+- prisma/schema.prisma
+
+colocar o model[
+
+model Aluno {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  email String @unique
+}
+
+
+]
+
+
+criar o server.js
+[
+
+import Fastify from 'fastify'
+
+const fastify = Fastify({
+    logger: true
+})
+
+
+// Declare a route
+fastify.get('/', function (request, reply) {
+    reply.send({ hello: 'world' })
+})
+
+// Run the server!
+fastify.listen({ port: 3000 }, function (err, address) {
+    if (err) {
+        fastify.log.error(err)
+        process.exit(1)
+}
+})
+
+
+
+]
+
+
+
+
+docker compose up -d
+npx prisma migrate dev --name init
+
+
+
+- para validar tudo
+npx prisma generate
+
+- para rodar
+npx tsx .\server.js
+
+
+-
+npx prisma studio

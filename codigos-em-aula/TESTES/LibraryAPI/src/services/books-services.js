@@ -8,7 +8,7 @@ export async function getAllBooks() {
     
 }
 
-export async function createBook({ title, author, year, genre, available}) {
+export async function createBookService({ title, author, year, genre, available}) {
     const [result] = await db.query(
         'INSERT INTO books (title, author, year, genre, available) VALUES (?, ?, ?, ?, ?)',
     [title, author, year, genre, available]
