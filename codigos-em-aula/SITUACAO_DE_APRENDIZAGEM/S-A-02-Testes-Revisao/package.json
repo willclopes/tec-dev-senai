@@ -1,0 +1,22 @@
+{
+  "name": "s-a-02-testes-revisao",
+  "version": "1.0.0",
+  "description": "**Teste de Sistemas (TEC0125.02) · Estudo de caso: ReservaFácil**",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest",
+    "dev": "node --watch src/nome_arquivo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^5.1.2",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

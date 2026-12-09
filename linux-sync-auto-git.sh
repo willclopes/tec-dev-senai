@@ -1,5 +1,3 @@
-#!/bin/bash
-
 # Cores para o terminal
 VERDE='\033[0;32m'
 AZUL='\033[0;36m'
